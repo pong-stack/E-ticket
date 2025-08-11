@@ -1,18 +1,9 @@
-import {
-  Rocket,
-  Flower2,
-  Megaphone,
-  Settings2,
-  Plus,
-  Clock,
-} from "lucide-react";
+import { Rocket, Flower2, Megaphone, Settings2, Plus, Clock } from 'lucide-react';
 
 export default function Advantages() {
   return (
     <main className="container mx-auto px-4 py-16 max-w-7xl">
-      <h1 className="text-4xl font-bold text-center text-gray-700 mb-16">
-        Key Advantages
-      </h1>
+      <h1 className="text-4xl font-bold text-center text-gray-700 mb-16">Key Advantages</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Easy Integration */}
@@ -24,8 +15,8 @@ export default function Advantages() {
             Easy Integration
           </h2>
           <p className="text-gray-600 transition-colors group-hover:text-white">
-            Our developer friendly APIs, ready-built plugins and integration
-            partners can help you launch your business faster.
+            Our developer friendly APIs, ready-built plugins and integration partners can help you
+            launch your business faster.
           </p>
         </div>
 
@@ -38,8 +29,8 @@ export default function Advantages() {
             Great Checkout Experience
           </h2>
           <p className="text-gray-600 transition-colors group-hover:text-white">
-            Allow your clients to experience convenient checkout on your website
-            or mobile app. Flexible checkout scenarios are available.
+            Allow your clients to experience convenient checkout on your website or mobile app.
+            Flexible checkout scenarios are available.
           </p>
         </div>
 
@@ -52,8 +43,8 @@ export default function Advantages() {
             Campaign Management
           </h2>
           <p className="text-gray-600 transition-colors group-hover:text-white">
-            Running a promotional campaigns got easier with the built-in feature
-            and integration into the checkout flow.
+            Running a promotional campaigns got easier with the built-in feature and integration
+            into the checkout flow.
           </p>
         </div>
 
@@ -66,8 +57,7 @@ export default function Advantages() {
             Customizable Payment Form
           </h2>
           <p className="text-gray-600 transition-colors group-hover:text-white">
-            Create a payment form that meets your company branding and business
-            needs.
+            Create a payment form that meets your company branding and business needs.
           </p>
         </div>
 
@@ -80,12 +70,10 @@ export default function Advantages() {
             Multiple Payment Methods
           </h2>
           <p className="text-gray-600 transition-colors group-hover:text-white">
-            Allow your customers to make payments in various ways, including ABA
-            KHQR, Visa, Mastercard, UPI, JCB, Alipay, and WeChat.
+            Allow your customers to make payments in various ways, including ABA KHQR, Visa,
+            Mastercard, UPI, JCB, Alipay, and WeChat.
           </p>
         </div>
-
- 
 
         <div className="bg-gray-50 p-8 rounded-xl transition-all duration-300 hover:bg-cyan-600 hover:text-white cursor-pointer group">
           <div className="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mb-6 transition-colors group-hover:bg-white/20">
@@ -95,8 +83,8 @@ export default function Advantages() {
             Multiple Payment Methods
           </h2>
           <p className="text-gray-600 transition-colors group-hover:text-white">
-            Allow your customers to make payments in various ways, including ABA
-            KHQR, Visa, Mastercard, UPI, JCB, Alipay, and WeChat.
+            Allow your customers to make payments in various ways, including ABA KHQR, Visa,
+            Mastercard, UPI, JCB, Alipay, and WeChat.
           </p>
         </div>
       </div>

@@ -1,119 +1,128 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Textarea } from "@/components/ui/textarea"
-import { CheckIcon, InfoIcon, ChevronLeftIcon, ChevronRightIcon, SendIcon } from "lucide-react"
-import { Toaster, toast } from "sonner"
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Textarea } from '@/components/ui/textarea';
+import { CheckIcon, InfoIcon, ChevronLeftIcon, ChevronRightIcon, SendIcon } from 'lucide-react';
+import { Toaster, toast } from 'sonner';
 
 // Define the form data type
 type FormData = {
-  name: string
-  dob: string
-  address: string
-  sex: string
-  email: string
-  phone: string
-  message: string
-}
+  name: string;
+  dob: string;
+  address: string;
+  sex: string;
+  email: string;
+  phone: string;
+  message: string;
+};
 
 export default function MultiStepForm() {
-  const [currentStep, setCurrentStep] = useState(1)
+  const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<FormData>({
-    name: "",
-    dob: "",
-    address: "",
-    sex: "",
-    email: "",
-    phone: "",
-    message: "",
-  })
-  const [errors, setErrors] = useState<Partial<FormData>>({})
-  const [isSubmitting, setIsSubmitting] = useState(false)
+    name: '',
+    dob: '',
+    address: '',
+    sex: '',
+    email: '',
+    phone: '',
+    message: '',
+  });
+  const [errors, setErrors] = useState<Partial<FormData>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const totalSteps = 3
+  const totalSteps = 3;
 
   const validateStep = (step: number): boolean => {
-    const newErrors: Partial<FormData> = {}
+    const newErrors: Partial<FormData> = {};
 
     if (step === 1) {
-      if (!formData.name) newErrors.name = "Name is required"
-      if (!formData.dob) newErrors.dob = "Date of birth is required"
-      if (!formData.address) newErrors.address = "Address is required"
-      if (!formData.sex) newErrors.sex = "Please select your gender"
+      if (!formData.name) newErrors.name = 'Name is required';
+      if (!formData.dob) newErrors.dob = 'Date of birth is required';
+      if (!formData.address) newErrors.address = 'Address is required';
+      if (!formData.sex) newErrors.sex = 'Please select your gender';
       if (!formData.email) {
-        newErrors.email = "Email is required"
+        newErrors.email = 'Email is required';
       } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-        newErrors.email = "Email is invalid"
+        newErrors.email = 'Email is invalid';
       }
       if (!formData.phone) {
-        newErrors.phone = "Phone number is required"
-      } else if (!/^\d{10,}$/.test(formData.phone.replace(/\D/g, ""))) {
-        newErrors.phone = "Phone number is invalid"
+        newErrors.phone = 'Phone number is required';
+      } else if (!/^\d{10,}$/.test(formData.phone.replace(/\D/g, ''))) {
+        newErrors.phone = 'Phone number is invalid';
       }
     } else if (step === 2) {
-      if (!formData.message) newErrors.message = "Message is required"
+      if (!formData.message) newErrors.message = 'Message is required';
     }
 
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleNext = () => {
     if (validateStep(currentStep)) {
-      setCurrentStep((prev) => Math.min(prev + 1, totalSteps))
+      setCurrentStep(prev => Math.min(prev + 1, totalSteps));
     }
-  }
+  };
 
   const handlePrevious = () => {
-    setCurrentStep((prev) => Math.max(prev - 1, 1))
-  }
+    setCurrentStep(prev => Math.max(prev - 1, 1));
+  };
 
   const handleSubmit = () => {
-    setIsSubmitting(true)
+    setIsSubmitting(true);
     // Simulate API call
     setTimeout(() => {
-      console.log(formData)
-      toast.success("Form submitted successfully!")
+      console.log(formData);
+      toast.success('Form submitted successfully!');
       // Reset form after submission
       setFormData({
-        name: "",
-        dob: "",
-        address: "",
-        sex: "",
-        email: "",
-        phone: "",
-        message: "",
-      })
-      setCurrentStep(1)
-      setIsSubmitting(false)
-    }, 1500)
-  }
+        name: '',
+        dob: '',
+        address: '',
+        sex: '',
+        email: '',
+        phone: '',
+        message: '',
+      });
+      setCurrentStep(1);
+      setIsSubmitting(false);
+    }, 1500);
+  };
 
   const updateFormData = (fieldName: keyof FormData, value: string) => {
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
       [fieldName]: value,
-    }))
+    }));
 
     // Clear error when user types
     if (errors[fieldName]) {
-      setErrors((prev) => ({
+      setErrors(prev => ({
         ...prev,
         [fieldName]: undefined,
-      }))
+      }));
     }
-  }
+  };
 
   return (
     <div className="container mx-auto py-10 px-4 min-h-screen ">
       <Card className="max-w-3xl mx-auto shadow-xl border-0 rounded-2xl overflow-hidden">
         <CardHeader className="bg-gradient-to-r justify-center  text-white p-8">
-          <CardTitle className="text-3xl font-bold text-black tracking-tight">Application Form</CardTitle>
+          <CardTitle className="text-3xl font-bold text-black tracking-tight">
+            Application Form
+          </CardTitle>
           <CardDescription className="text-gray-500 text-lg mt-2 opacity-90">
             Please complete all steps to submit your application
           </CardDescription>
@@ -129,7 +138,7 @@ export default function MultiStepForm() {
           {currentStep === 2 && (
             <MessageStep
               message={formData.message}
-              updateMessage={(value) => updateFormData("message", value)}
+              updateMessage={value => updateFormData('message', value)}
               error={errors.message}
             />
           )}
@@ -198,12 +207,12 @@ export default function MultiStepForm() {
       </Card>
       <Toaster position="top-center" />
     </div>
-  )
+  );
 }
 
 interface StepIndicatorProps {
-  currentStep: number
-  totalSteps: number
+  currentStep: number;
+  totalSteps: number;
 }
 
 function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
@@ -217,10 +226,10 @@ function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
               flex items-center justify-center w-14 h-14 rounded-full border-2 transition-all duration-500 
               ${
                 index + 1 === currentStep
-                  ? "border-teal-500 bg-teal-500 text-white shadow-lg shadow-indigo-200"
+                  ? 'border-teal-500 bg-teal-500 text-white shadow-lg shadow-indigo-200'
                   : index + 1 < currentStep
-                    ? "border-teal-600 bg-teal-600 text-white shadow-md shadow-indigo-100"
-                    : "border-gray-200 bg-white text-gray-400"
+                    ? 'border-teal-600 bg-teal-600 text-white shadow-md shadow-indigo-100'
+                    : 'border-gray-200 bg-white text-gray-400'
               }
             `}
             >
@@ -232,10 +241,10 @@ function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
             </div>
             <span
               className={`text-sm mt-3 font-medium transition-colors duration-300 ${
-                index + 1 === currentStep ? "text-teal-500" : "text-gray-500"
+                index + 1 === currentStep ? 'text-teal-500' : 'text-gray-500'
               }`}
             >
-              {index === 0 ? "Personal Info" : index === 1 ? "Message" : "Confirmation"}
+              {index === 0 ? 'Personal Info' : index === 1 ? 'Message' : 'Confirmation'}
             </span>
           </div>
         ))}
@@ -250,13 +259,13 @@ function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 interface PersonalInfoStepProps {
-  formData: FormData
-  updateFormData: (field: keyof FormData, value: string) => void
-  errors: Partial<FormData>
+  formData: FormData;
+  updateFormData: (field: keyof FormData, value: string) => void;
+  errors: Partial<FormData>;
 }
 
 function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStepProps) {
@@ -271,10 +280,10 @@ function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStep
             <Input
               id="name"
               value={formData.name}
-              onChange={(e) => updateFormData("name", e.target.value)}
+              onChange={e => updateFormData('name', e.target.value)}
               placeholder="Enter your full name"
               className={`h-12 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-indigo-500/50 ${
-                errors.name ? "border-red-500" : "border-gray-200 focus:border-teal-500"
+                errors.name ? 'border-red-500' : 'border-gray-200 focus:border-teal-500'
               }`}
             />
             {errors.name && <p className="text-sm text-red-500 mt-1">{errors.name}</p>}
@@ -288,9 +297,9 @@ function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStep
               id="dob"
               type="date"
               value={formData.dob}
-              onChange={(e) => updateFormData("dob", e.target.value)}
+              onChange={e => updateFormData('dob', e.target.value)}
               className={`h-12 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-indigo-500/50 ${
-                errors.dob ? "border-red-500" : "border-gray-200 focus:border-indigo-500"
+                errors.dob ? 'border-red-500' : 'border-gray-200 focus:border-indigo-500'
               }`}
             />
             {errors.dob && <p className="text-sm text-red-500 mt-1">{errors.dob}</p>}
@@ -303,10 +312,10 @@ function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStep
             <Input
               id="address"
               value={formData.address}
-              onChange={(e) => updateFormData("address", e.target.value)}
+              onChange={e => updateFormData('address', e.target.value)}
               placeholder="Enter your address"
               className={`h-12 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-indigo-500/50 ${
-                errors.address ? "border-red-500" : "border-gray-200 focus:border-teal-500"
+                errors.address ? 'border-red-500' : 'border-gray-200 focus:border-teal-500'
               }`}
             />
             {errors.address && <p className="text-sm text-red-500 mt-1">{errors.address}</p>}
@@ -318,7 +327,7 @@ function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStep
             </Label>
             <RadioGroup
               value={formData.sex}
-              onValueChange={(value) => updateFormData("sex", value)}
+              onValueChange={value => updateFormData('sex', value)}
               className="flex flex-wrap gap-4 mt-2"
             >
               <div className="flex items-center space-x-2 bg-white border border-gray-200 rounded-xl px-5 py-3 transition-all hover:border-indigo-300 hover:bg-indigo-50 hover:shadow-sm">
@@ -351,10 +360,10 @@ function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStep
               id="email"
               type="email"
               value={formData.email}
-              onChange={(e) => updateFormData("email", e.target.value)}
+              onChange={e => updateFormData('email', e.target.value)}
               placeholder="Enter your email"
               className={`h-12 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-indigo-500/50 ${
-                errors.email ? "border-red-500" : "border-gray-200 focus:border-teal-500"
+                errors.email ? 'border-red-500' : 'border-gray-200 focus:border-teal-500'
               }`}
             />
             {errors.email && <p className="text-sm text-red-500 mt-1">{errors.email}</p>}
@@ -367,10 +376,10 @@ function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStep
             <Input
               id="phone"
               value={formData.phone}
-              onChange={(e) => updateFormData("phone", e.target.value)}
+              onChange={e => updateFormData('phone', e.target.value)}
               placeholder="Enter your phone number"
               className={`h-12 rounded-xl transition-all duration-200 focus:ring-2 focus:ring-indigo-500/50 ${
-                errors.phone ? "border-red-500" : "border-gray-200 focus:border-teal-500"
+                errors.phone ? 'border-red-500' : 'border-gray-200 focus:border-teal-500'
               }`}
             />
             {errors.phone && <p className="text-sm text-red-500 mt-1">{errors.phone}</p>}
@@ -378,13 +387,13 @@ function PersonalInfoStep({ formData, updateFormData, errors }: PersonalInfoStep
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 interface MessageStepProps {
-  message: string
-  updateMessage: (value: string) => void
-  error?: string
+  message: string;
+  updateMessage: (value: string) => void;
+  error?: string;
 }
 
 function MessageStep({ message, updateMessage, error }: MessageStepProps) {
@@ -397,20 +406,20 @@ function MessageStep({ message, updateMessage, error }: MessageStepProps) {
         <Textarea
           id="message"
           value={message}
-          onChange={(e) => updateMessage(e.target.value)}
+          onChange={e => updateMessage(e.target.value)}
           placeholder="Please write your message here..."
           className={`min-h-[240px] rounded-xl transition-all duration-200 focus:ring-2 focus:ring-indigo-500/50 ${
-            error ? "border-red-500" : "border-gray-200 focus:border-teal-500"
+            error ? 'border-red-500' : 'border-gray-200 focus:border-teal-500'
           }`}
         />
         {error && <p className="text-sm text-red-500 mt-1">{error}</p>}
       </div>
     </div>
-  )
+  );
 }
 
 interface ConfirmationStepProps {
-  formData: FormData
+  formData: FormData;
 }
 
 function ConfirmationStep({ formData }: ConfirmationStepProps) {
@@ -421,10 +430,11 @@ function ConfirmationStep({ formData }: ConfirmationStepProps) {
         <div>
           <h3 className="font-medium text-teal-600 text-lg">Privacy Notice</h3>
           <p className="text-teal-500 mt-2 leading-relaxed">
-            By submitting this form, you agree to our privacy policy. We collect personal information to process your
-            application and may contact you regarding your submission. Your data is securely stored and will not be
-            shared with third parties without your consent. You have the right to access, modify, or delete your
-            personal information at any time.
+            By submitting this form, you agree to our privacy policy. We collect personal
+            information to process your application and may contact you regarding your submission.
+            Your data is securely stored and will not be shared with third parties without your
+            consent. You have the right to access, modify, or delete your personal information at
+            any time.
           </p>
         </div>
       </div>
@@ -452,7 +462,9 @@ function ConfirmationStep({ formData }: ConfirmationStepProps) {
 
               <div className="bg-white p-5">
                 <p className="text-sm font-medium text-teal-500 mb-1">Gender</p>
-                <p className="text-gray-800 font-medium">{formData.sex.charAt(0).toUpperCase() + formData.sex.slice(1)}</p>
+                <p className="text-gray-800 font-medium">
+                  {formData.sex.charAt(0).toUpperCase() + formData.sex.slice(1)}
+                </p>
               </div>
 
               <div className="bg-white p-5">
@@ -468,11 +480,13 @@ function ConfirmationStep({ formData }: ConfirmationStepProps) {
 
             <div className="p-5 bg-white border-t border-gray-100">
               <p className="text-sm font-medium text-teal-500 mb-2">Your Message</p>
-              <p className="whitespace-pre-wrap text-gray-800 leading-relaxed">{formData.message}</p>
+              <p className="whitespace-pre-wrap text-gray-800 leading-relaxed">
+                {formData.message}
+              </p>
             </div>
           </CardContent>
         </Card>
       </div>
     </div>
-  )
+  );
 }

@@ -1,19 +1,17 @@
+'use client';
 
-
-"use client"
-
-import { Button } from "@/components/ui/button"
-import { useState, useEffect } from "react"
+import { Button } from '@/components/ui/button';
+import { useState, useEffect } from 'react';
 
 export default function Hero() {
-  const [showNewSvg, setShowNewSvg] = useState(false)
+  const [showNewSvg, setShowNewSvg] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setShowNewSvg((prev) => !prev)
-    }, 3000) // Switch every 3 seconds
-    return () => clearInterval(interval)
-  }, [])
+      setShowNewSvg(prev => !prev);
+    }, 3000); // Switch every 3 seconds
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <main className="flex-1 container mx-auto px-4 py-12 md:py-20 flex flex-col md:flex-row items-center">
@@ -25,7 +23,9 @@ export default function Hero() {
         <p className="text-lg text-slate-600 max-w-md">
           Boost your sales by providing seamless payment experience to your clients.
         </p>
-        <Button className="bg-teal-500 hover:bg-teal-600 text-white px-8 py-6 rounded-md text-lg">Explore Now</Button>
+        <Button className="bg-teal-500 hover:bg-teal-600 text-white px-8 py-6 rounded-md text-lg">
+          Explore Now
+        </Button>
       </div>
 
       <div className="md:w-1/2 mt-12 md:mt-0">
@@ -33,61 +33,135 @@ export default function Hero() {
           <style jsx>{`
             /* Original animations */
             @keyframes bounce {
-              0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-              40% { transform: translateY(-10px); }
-              60% { transform: translateY(-5px); }
+              0%,
+              20%,
+              50%,
+              80%,
+              100% {
+                transform: translateY(0);
+              }
+              40% {
+                transform: translateY(-10px);
+              }
+              60% {
+                transform: translateY(-5px);
+              }
             }
             @keyframes slideIn {
-              from { transform: translate(-150px, 100px) rotate(-15deg) translateX(-100px); }
-              to { transform: translate(-150px, 100px) rotate(-15deg); }
+              from {
+                transform: translate(-150px, 100px) rotate(-15deg) translateX(-100px);
+              }
+              to {
+                transform: translate(-150px, 100px) rotate(-15deg);
+              }
             }
             @keyframes pulse {
-              0% { opacity: 0.3; }
-              50% { opacity: 1; }
-              100% { opacity: 0.3; }
+              0% {
+                opacity: 0.3;
+              }
+              50% {
+                opacity: 1;
+              }
+              100% {
+                opacity: 0.3;
+              }
             }
             @keyframes scooterMove {
-              0% { transform: translate(-250px, -100px) translateX(-20px); }
-              50% { transform: translate(-250px, -100px) translateX(20px); }
-              100% { transform: translate(-250px, -100px) translateX(-20px); }
+              0% {
+                transform: translate(-250px, -100px) translateX(-20px);
+              }
+              50% {
+                transform: translate(-250px, -100px) translateX(20px);
+              }
+              100% {
+                transform: translate(-250px, -100px) translateX(-20px);
+              }
             }
-            .payment-terminal { animation: bounce 2s infinite; }
-            .credit-card { animation: slideIn 1.5s ease-out forwards; }
-            .connection-lines { animation: pulse 2s infinite; }
-            .delivery-scooter { animation: scooterMove 3s infinite; }
-            .mobile-phone { animation: bounce 2s infinite 0.5s; }
+            .payment-terminal {
+              animation: bounce 2s infinite;
+            }
+            .credit-card {
+              animation: slideIn 1.5s ease-out forwards;
+            }
+            .connection-lines {
+              animation: pulse 2s infinite;
+            }
+            .delivery-scooter {
+              animation: scooterMove 3s infinite;
+            }
+            .mobile-phone {
+              animation: bounce 2s infinite 0.5s;
+            }
 
             /* New SVG animations for ticket theme */
             @keyframes fadeIn {
-              from { opacity: 0; }
-              to { opacity: 1; }
+              from {
+                opacity: 0;
+              }
+              to {
+                opacity: 1;
+              }
             }
             @keyframes ticketSlide {
-              0% { transform: translateY(20px); }
-              50% { transform: translateY(-10px); }
-              100% { transform: translateY(20px); }
+              0% {
+                transform: translateY(20px);
+              }
+              50% {
+                transform: translateY(-10px);
+              }
+              100% {
+                transform: translateY(20px);
+              }
             }
             @keyframes pulseCheck {
-              0% { transform: scale(1); }
-              50% { transform: scale(1.2); }
-              100% { transform: scale(1); }
+              0% {
+                transform: scale(1);
+              }
+              50% {
+                transform: scale(1.2);
+              }
+              100% {
+                transform: scale(1);
+              }
             }
             @keyframes swayBarcode {
-              0% { transform: translateX(-5px); }
-              50% { transform: translateX(5px); }
-              100% { transform: translateX(-5px); }
+              0% {
+                transform: translateX(-5px);
+              }
+              50% {
+                transform: translateX(5px);
+              }
+              100% {
+                transform: translateX(-5px);
+              }
             }
             @keyframes glow {
-              0% { opacity: 0.5; }
-              50% { opacity: 1; }
-              100% { opacity: 0.5; }
+              0% {
+                opacity: 0.5;
+              }
+              50% {
+                opacity: 1;
+              }
+              100% {
+                opacity: 0.5;
+              }
             }
 
-            .new-svg { animation: fadeIn 1s ease-in; }
-            .ticket-stub { animation: ticketSlide 2s infinite ease-in-out; }
-            .pulse-check { animation: pulseCheck 1.5s infinite; }
-            .sway-barcode { animation: swayBarcode 2s infinite; }
-            .glow-text { animation: glow 2s infinite; }
+            .new-svg {
+              animation: fadeIn 1s ease-in;
+            }
+            .ticket-stub {
+              animation: ticketSlide 2s infinite ease-in-out;
+            }
+            .pulse-check {
+              animation: pulseCheck 1.5s infinite;
+            }
+            .sway-barcode {
+              animation: swayBarcode 2s infinite;
+            }
+            .glow-text {
+              animation: glow 2s infinite;
+            }
           `}</style>
 
           {!showNewSvg ? (
@@ -95,7 +169,16 @@ export default function Hero() {
               <g transform="translate(400, 300) scale(0.8)">
                 {/* Original SVG content */}
                 <g className="payment-terminal">
-                  <rect x="100" y="-50" width="120" height="180" rx="10" fill="#f0f4f8" stroke="#d1dce5" strokeWidth="2" />
+                  <rect
+                    x="100"
+                    y="-50"
+                    width="120"
+                    height="180"
+                    rx="10"
+                    fill="#f0f4f8"
+                    stroke="#d1dce5"
+                    strokeWidth="2"
+                  />
                   <rect x="120" y="-30" width="80" height="50" rx="5" fill="#e1f5fe" />
                   <rect x="130" y="40" width="20" height="10" rx="2" fill="#90caf9" />
                   <rect x="160" y="40" width="20" height="10" rx="2" fill="#90caf9" />
@@ -103,15 +186,40 @@ export default function Hero() {
                   <rect x="160" y="60" width="20" height="10" rx="2" fill="#90caf9" />
                   <rect x="130" y="80" width="50" height="15" rx="2" fill="#4fc3f7" />
                 </g>
-                <rect x="-50" y="-50" width="120" height="120" rx="10" fill="#f0f4f8" stroke="#d1dce5" strokeWidth="2" />
-                <text x="-15" y="15" fontSize="40" fontWeight="bold" fill="#4fc3f7">PW</text>
+                <rect
+                  x="-50"
+                  y="-50"
+                  width="120"
+                  height="120"
+                  rx="10"
+                  fill="#f0f4f8"
+                  stroke="#d1dce5"
+                  strokeWidth="2"
+                />
+                <text x="-15" y="15" fontSize="40" fontWeight="bold" fill="#4fc3f7">
+                  PW
+                </text>
                 <g className="credit-card">
-                  <rect width="120" height="80" rx="10" fill="#f0f4f8" stroke="#d1dce5" strokeWidth="2" />
+                  <rect
+                    width="120"
+                    height="80"
+                    rx="10"
+                    fill="#f0f4f8"
+                    stroke="#d1dce5"
+                    strokeWidth="2"
+                  />
                   <rect x="10" y="15" width="40" height="10" rx="2" fill="#90caf9" />
                   <rect x="10" y="50" width="80" height="5" rx="2" fill="#90caf9" />
                 </g>
                 <g className="mobile-phone" transform="translate(250, -150) rotate(15)">
-                  <rect width="70" height="140" rx="10" fill="#f0f4f8" stroke="#d1dce5" strokeWidth="2" />
+                  <rect
+                    width="70"
+                    height="140"
+                    rx="10"
+                    fill="#f0f4f8"
+                    stroke="#d1dce5"
+                    strokeWidth="2"
+                  />
                   <rect x="5" y="10" width="60" height="100" rx="2" fill="#e1f5fe" />
                   <circle cx="35" cy="125" r="10" fill="#e1e1e1" />
                 </g>
@@ -122,15 +230,38 @@ export default function Hero() {
                   <circle cx="25" cy="20" r="15" fill="#90caf9" />
                 </g>
                 <g transform="translate(-150, 200) rotate(-10)">
-                  <rect width="150" height="100" rx="5" fill="#f0f4f8" stroke="#d1dce5" strokeWidth="2" />
+                  <rect
+                    width="150"
+                    height="100"
+                    rx="5"
+                    fill="#f0f4f8"
+                    stroke="#d1dce5"
+                    strokeWidth="2"
+                  />
                   <rect x="5" y="5" width="140" height="80" rx="2" fill="#e1f5fe" />
                   <rect x="20" y="100" width="110" height="10" rx="5" fill="#d1dce5" />
                 </g>
                 <g transform="translate(200, 150)">
-                  <rect width="100" height="80" rx="5" fill="#f0f4f8" stroke="#d1dce5" strokeWidth="2" />
+                  <rect
+                    width="100"
+                    height="80"
+                    rx="5"
+                    fill="#f0f4f8"
+                    stroke="#d1dce5"
+                    strokeWidth="2"
+                  />
                   <rect x="0" y="60" width="100" height="20" fill="#4fc3f7" />
                   <rect x="40" y="30" width="20" height="30" fill="#e1f5fe" />
-                  <rect x="0" y="0" width="100" height="10" fill="#ff5252" strokeWidth="2" strokeDasharray="5,5" stroke="#ffffff" />
+                  <rect
+                    x="0"
+                    y="0"
+                    width="100"
+                    height="10"
+                    fill="#ff5252"
+                    strokeWidth="2"
+                    strokeDasharray="5,5"
+                    stroke="#ffffff"
+                  />
                 </g>
                 <path
                   className="connection-lines"
@@ -145,7 +276,6 @@ export default function Hero() {
           ) : (
             <svg viewBox="0 0 800 600" className="w-full h-full new-svg" aria-hidden="true">
               <g transform="translate(400, 300) scale(0.8)">
-              
                 <rect
                   x="-150"
                   y="-100"
@@ -190,12 +320,11 @@ export default function Hero() {
                   <circle cx="0" cy="0" r="20" fill="#4fc3f7" />
                   <path d="M-10 -5 L-2 5 L10 -10" stroke="#fff" strokeWidth="4" fill="none" />
                 </g>
-              
               </g>
             </svg>
           )}
         </div>
       </div>
     </main>
-  )
+  );
 }

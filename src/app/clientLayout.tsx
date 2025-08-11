@@ -1,23 +1,23 @@
-"use client"
+'use client';
 
-import type React from "react"
-import { useEffect } from "react"
-import { Toaster } from "sonner"
-import { initAuth } from "@/lib/auth"
+import type React from 'react';
+import { useEffect } from 'react';
+import { Toaster } from 'sonner';
+import { initAuth } from '@/lib/auth';
 
 export default function ClientLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   useEffect(() => {
-    initAuth()
-  }, [])
+    initAuth();
+  }, []);
 
   return (
     <>
       {children}
       <Toaster position="top-right" theme="light" richColors />
     </>
-  )
+  );
 }

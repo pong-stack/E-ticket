@@ -1,69 +1,69 @@
+'use client';
 
-
-"use client"
-
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
-import { LogOut, User, ChevronDown } from "lucide-react"
-import { getCurrentUser, logout, AUTH_CHANGE_EVENT } from "@/lib/auth"
-import { toast } from "sonner"
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { LogOut, User, ChevronDown } from 'lucide-react';
+import { getCurrentUser, logout, AUTH_CHANGE_EVENT } from '@/lib/auth';
+import { toast } from 'sonner';
 
 export default function Navbar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null)
-  const pathname = usePathname()
-  const router = useRouter()
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
+  const pathname = usePathname();
+  const router = useRouter();
 
   // Function to update user state
   const updateUserState = () => {
-    const currentUser = getCurrentUser()
-    setUser(currentUser)
-  }
+    const currentUser = getCurrentUser();
+    setUser(currentUser);
+  };
 
   useEffect(() => {
     // Check if user is logged in on component mount
-    updateUserState()
+    updateUserState();
 
     // Listen for auth state changes
-    window.addEventListener(AUTH_CHANGE_EVENT, updateUserState)
+    window.addEventListener(AUTH_CHANGE_EVENT, updateUserState);
 
     // Also check when window gets focus (in case of login/logout in another tab)
-    window.addEventListener("focus", updateUserState)
+    window.addEventListener('focus', updateUserState);
 
     return () => {
-      window.removeEventListener(AUTH_CHANGE_EVENT, updateUserState)
-      window.removeEventListener("focus", updateUserState)
-    }
-  }, [])
+      window.removeEventListener(AUTH_CHANGE_EVENT, updateUserState);
+      window.removeEventListener('focus', updateUserState);
+    };
+  }, []);
 
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen((prev) => !prev)
-  }
+    setIsMobileMenuOpen(prev => !prev);
+  };
 
   const toggleProfileMenu = () => {
-    setIsProfileMenuOpen((prev) => !prev)
-  }
+    setIsProfileMenuOpen(prev => !prev);
+  };
 
   const handleLogout = () => {
-    logout()
-    setIsProfileMenuOpen(false)
-    toast.success("Logged out successfully", {
-      description: "You have been logged out of your account.",
-    })
-    router.push("/login")
-  }
+    logout();
+    setIsProfileMenuOpen(false);
+    toast.success('Logged out successfully', {
+      description: 'You have been logged out of your account.',
+    });
+    router.push('/login');
+  };
 
   // Function to determine if a link is active
   const isActive = (path: string) => {
-    return pathname === path
-  }
+    return pathname === path;
+  };
 
   // Function to get link classes with active state
   const getLinkClasses = (path: string) => {
-    return isActive(path) ? "text-teal-500 font-medium" : "text-slate-700 hover:text-teal-500 transition-colors"
-  }
+    return isActive(path)
+      ? 'text-teal-500 font-medium'
+      : 'text-slate-700 hover:text-teal-500 transition-colors';
+  };
 
   return (
     <header className="container w-full mx-auto py-4 px-4 flex items-center justify-between relative z-50">
@@ -80,13 +80,13 @@ export default function Navbar() {
         {/* <Link href="/products" className={getLinkClasses("/products")}>
           Products
         </Link> */}
-        <Link href="/services" className={getLinkClasses("/services")}>
+        <Link href="/services" className={getLinkClasses('/services')}>
           Services
         </Link>
-        <Link href="/about" className={getLinkClasses("/about")}>
+        <Link href="/about" className={getLinkClasses('/about')}>
           About Us
         </Link>
-        <Link href="/apply" className={getLinkClasses("/apply")}>
+        <Link href="/apply" className={getLinkClasses('/apply')}>
           Apply Now
         </Link>
       </nav>
@@ -132,7 +132,9 @@ export default function Navbar() {
           <Link
             href="/login"
             className={`px-6 py-2 border border-teal-500 rounded-md ${
-              isActive("/login") ? "bg-teal-500 text-white" : "text-teal-500 hover:bg-teal-500 hover:text-white"
+              isActive('/login')
+                ? 'bg-teal-500 text-white'
+                : 'text-teal-500 hover:bg-teal-500 hover:text-white'
             } transition-colors`}
           >
             Login
@@ -159,8 +161,8 @@ export default function Navbar() {
                   href="/profile"
                   className="block px-4 py-2 text-sm text-gray-700 hover:bg-teal-50"
                   onClick={() => {
-                    setIsProfileMenuOpen(false)
-                    setIsMobileMenuOpen(false)
+                    setIsProfileMenuOpen(false);
+                    setIsMobileMenuOpen(false);
                   }}
                 >
                   <div className="flex items-center">
@@ -184,7 +186,9 @@ export default function Navbar() {
           <Link
             href="/login"
             className={`px-4 py-1 border border-teal-500 rounded-md text-sm ${
-              isActive("/login") ? "bg-teal-500 text-white" : "text-teal-500 hover:bg-teal-500 hover:text-white"
+              isActive('/login')
+                ? 'bg-teal-500 text-white'
+                : 'text-teal-500 hover:bg-teal-500 hover:text-white'
             } transition-colors`}
           >
             Login
@@ -204,9 +208,19 @@ export default function Navbar() {
             xmlns="http://www.w3.org/2000/svg"
           >
             {isMobileMenuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
             ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              />
             )}
           </svg>
         </button>
@@ -216,21 +230,29 @@ export default function Navbar() {
       {isMobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-md border-t">
           <nav className="flex flex-col items-center py-4 space-y-4">
-            <Link href="/products" className={getLinkClasses("/products")} onClick={toggleMobileMenu}>
+            <Link
+              href="/products"
+              className={getLinkClasses('/products')}
+              onClick={toggleMobileMenu}
+            >
               Products
             </Link>
-            <Link href="/services" className={getLinkClasses("/services")} onClick={toggleMobileMenu}>
+            <Link
+              href="/services"
+              className={getLinkClasses('/services')}
+              onClick={toggleMobileMenu}
+            >
               Services
             </Link>
-            <Link href="/about" className={getLinkClasses("/about")} onClick={toggleMobileMenu}>
+            <Link href="/about" className={getLinkClasses('/about')} onClick={toggleMobileMenu}>
               About Us
             </Link>
-            <Link href="/apply" className={getLinkClasses("/apply")} onClick={toggleMobileMenu}>
+            <Link href="/apply" className={getLinkClasses('/apply')} onClick={toggleMobileMenu}>
               Apply Now
             </Link>
           </nav>
         </div>
       )}
     </header>
-  )
+  );
 }

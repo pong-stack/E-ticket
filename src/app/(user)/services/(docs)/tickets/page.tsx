@@ -1,11 +1,11 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { Copy, Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from 'react';
+import { Copy, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function TicketsPage() {
-  const baseUrl = "https://etickets.ticket.publicvm.com/api/tickets"
+  const baseUrl = 'https://etickets.ticket.publicvm.com/api/tickets';
 
   return (
     <div className="w-full">
@@ -13,8 +13,8 @@ export default function TicketsPage() {
 
       <div className="prose prose-sm sm:prose max-w-none text-gray-700">
         <p className="mb-6 text-sm sm:text-base leading-relaxed">
-          The Tickets API allows you to create and manage ticket types for events, control ticket availability, pricing,
-          and track ticket sales with discount management.
+          The Tickets API allows you to create and manage ticket types for events, control ticket
+          availability, pricing, and track ticket sales with discount management.
         </p>
 
         <CopyableBaseUrl url={baseUrl} />
@@ -69,7 +69,9 @@ export default function TicketsPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Success Response (201 Created)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Success Response (201 Created)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": true,
@@ -117,7 +119,9 @@ export default function TicketsPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Error Response (400 Bad Request)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Error Response (400 Bad Request)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": false,
@@ -135,18 +139,24 @@ export default function TicketsPage() {
           {/* Get Tickets by Event */}
           <div className="border-l-4 border-teal-500 pl-3 sm:pl-4">
             <div className="flex flex-col gap-3 mb-4">
-              <h3 className="text-lg sm:text-xl font-semibold text-teal-900">Get Tickets by Event</h3>
+              <h3 className="text-lg sm:text-xl font-semibold text-teal-900">
+                Get Tickets by Event
+              </h3>
               <div className="self-start">
                 <CopyableEndpoint method="GET" endpoint="/event/{eventId}" baseUrl={baseUrl} />
               </div>
             </div>
-            <p className="text-gray-600 mb-2 text-sm sm:text-base">Retrieves all ticket types for a specific event.</p>
+            <p className="text-gray-600 mb-2 text-sm sm:text-base">
+              Retrieves all ticket types for a specific event.
+            </p>
             <p className="font-mono text-xs sm:text-sm mb-4 text-gray-500 break-all bg-gray-100 p-2 rounded">
-              GET {baseUrl}/event/{"{{eventId}}"}
+              GET {baseUrl}/event/{'{{eventId}}'}
             </p>
 
             <div className="mt-4">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Success Response (200 OK)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Success Response (200 OK)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": true,
@@ -194,7 +204,9 @@ export default function TicketsPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Error Response (404 Not Found)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Error Response (404 Not Found)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": false,
@@ -213,13 +225,17 @@ export default function TicketsPage() {
                 <CopyableEndpoint method="GET" endpoint="/{ticketId}" baseUrl={baseUrl} />
               </div>
             </div>
-            <p className="text-gray-600 mb-2 text-sm sm:text-base">Retrieves a specific ticket by its ID.</p>
+            <p className="text-gray-600 mb-2 text-sm sm:text-base">
+              Retrieves a specific ticket by its ID.
+            </p>
             <p className="font-mono text-xs sm:text-sm mb-4 text-gray-500 break-all bg-gray-100 p-2 rounded">
-              GET {baseUrl}/{"{{ticketId}}"}
+              GET {baseUrl}/{'{{ticketId}}'}
             </p>
 
             <div className="mt-4">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Success Response (200 OK)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Success Response (200 OK)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": true,
@@ -248,9 +264,11 @@ export default function TicketsPage() {
                 <CopyableEndpoint method="PUT" endpoint="/{ticketId}" baseUrl={baseUrl} />
               </div>
             </div>
-            <p className="text-gray-600 mb-2 text-sm sm:text-base">Updates an existing ticket information.</p>
+            <p className="text-gray-600 mb-2 text-sm sm:text-base">
+              Updates an existing ticket information.
+            </p>
             <p className="font-mono text-xs sm:text-sm mb-4 text-gray-500 break-all bg-gray-100 p-2 rounded">
-              PUT {baseUrl}/{"{{ticketId}}"}
+              PUT {baseUrl}/{'{{ticketId}}'}
             </p>
 
             <div className="mt-4">
@@ -266,7 +284,9 @@ export default function TicketsPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Success Response (200 OK)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Success Response (200 OK)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": true,
@@ -290,12 +310,16 @@ export default function TicketsPage() {
 
           {/* Field Validation */}
           <div className="border-l-4 border-orange-500 pl-3 sm:pl-4">
-            <h3 className="text-lg sm:text-xl font-semibold text-orange-900 mb-4">Field Validation</h3>
+            <h3 className="text-lg sm:text-xl font-semibold text-orange-900 mb-4">
+              Field Validation
+            </h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-3">
                 <div>
                   <h4 className="font-medium text-orange-900 text-sm sm:text-base">event_id</h4>
-                  <p className="text-xs sm:text-sm text-gray-600">Required, must be a valid existing event ID</p>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Required, must be a valid existing event ID
+                  </p>
                 </div>
                 <div>
                   <h4 className="font-medium text-orange-900 text-sm sm:text-base">ticket_name</h4>
@@ -312,8 +336,12 @@ export default function TicketsPage() {
               </div>
               <div className="space-y-3">
                 <div>
-                  <h4 className="font-medium text-orange-900 text-sm sm:text-base">quantity_available</h4>
-                  <p className="text-xs sm:text-sm text-gray-600">Required, must be a positive integer (minimum 1)</p>
+                  <h4 className="font-medium text-orange-900 text-sm sm:text-base">
+                    quantity_available
+                  </h4>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Required, must be a positive integer (minimum 1)
+                  </p>
                 </div>
                 <div>
                   <h4 className="font-medium text-orange-900 text-sm sm:text-base">discount</h4>
@@ -327,7 +355,9 @@ export default function TicketsPage() {
 
           {/* Pricing Information */}
           <div className="border-l-4 border-blue-500 pl-3 sm:pl-4">
-            <h3 className="text-lg sm:text-xl font-semibold text-blue-900 mb-2">Pricing & Discounts</h3>
+            <h3 className="text-lg sm:text-xl font-semibold text-blue-900 mb-2">
+              Pricing & Discounts
+            </h3>
             <p className="text-gray-600 mb-4 text-sm sm:text-base">
               Understanding how pricing and discounts work in the ticket system:
             </p>
@@ -335,7 +365,9 @@ export default function TicketsPage() {
               <div className="bg-blue-50 p-4 rounded-lg">
                 <h4 className="font-medium text-blue-900 mb-2">Final Price Calculation</h4>
                 <p className="text-sm text-blue-800">
-                  <code className="bg-blue-100 px-2 py-1 rounded">final_price = price - discount</code>
+                  <code className="bg-blue-100 px-2 py-1 rounded">
+                    final_price = price - discount
+                  </code>
                 </p>
                 <p className="text-xs text-blue-700 mt-1">
                   Example: If price is $30.00 and discount is $3.00, final_price will be $27.00
@@ -345,13 +377,15 @@ export default function TicketsPage() {
                 <h4 className="font-medium text-blue-900 mb-2">Discount Types</h4>
                 <ul className="text-sm text-blue-800 space-y-1">
                   <li>
-                    • <strong>Fixed Amount:</strong> Discount is a fixed currency amount (e.g., $5.00 off)
+                    • <strong>Fixed Amount:</strong> Discount is a fixed currency amount (e.g.,
+                    $5.00 off)
                   </li>
                   <li>
                     • <strong>Minimum Value:</strong> Discount cannot exceed the original price
                   </li>
                   <li>
-                    • <strong>Optional Field:</strong> If no discount provided, final_price equals price
+                    • <strong>Optional Field:</strong> If no discount provided, final_price equals
+                    price
                   </li>
                 </ul>
               </div>
@@ -369,7 +403,9 @@ export default function TicketsPage() {
               </div>
               <div className="bg-gray-50 p-3 rounded-lg">
                 <p className="font-medium text-sm sm:text-base text-yellow-700">inactive</p>
-                <p className="text-xs sm:text-sm text-gray-600">Ticket is temporarily unavailable</p>
+                <p className="text-xs sm:text-sm text-gray-600">
+                  Ticket is temporarily unavailable
+                </p>
               </div>
               <div className="bg-gray-50 p-3 rounded-lg">
                 <p className="font-medium text-sm sm:text-base text-red-700">sold_out</p>
@@ -384,29 +420,31 @@ export default function TicketsPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 // Component for copyable base URL
 function CopyableBaseUrl({ url }: { url: string }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy: ", err)
+      console.error('Failed to copy: ', err);
     }
-  }
+  };
 
   return (
     <div className="bg-white p-4 sm:p-6 rounded-lg border mb-8 shadow-sm">
       <div className="flex flex-col gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="text-base sm:text-lg font-semibold text-teal-900 mb-2">Base URL</h3>
-          <p className="text-gray-600 font-mono text-sm sm:text-base break-all bg-gray-50 p-2 rounded">{url}</p>
+          <p className="text-gray-600 font-mono text-sm sm:text-base break-all bg-gray-50 p-2 rounded">
+            {url}
+          </p>
         </div>
         <Button
           onClick={copyToClipboard}
@@ -428,7 +466,7 @@ function CopyableBaseUrl({ url }: { url: string }) {
         </Button>
       </div>
     </div>
-  )
+  );
 }
 
 // Component for copyable endpoints
@@ -437,37 +475,37 @@ function CopyableEndpoint({
   endpoint,
   baseUrl,
 }: {
-  method: string
-  endpoint: string
-  baseUrl: string
+  method: string;
+  endpoint: string;
+  baseUrl: string;
 }) {
-  const [copied, setCopied] = useState(false)
-  const fullUrl = `${baseUrl}${endpoint}`
+  const [copied, setCopied] = useState(false);
+  const fullUrl = `${baseUrl}${endpoint}`;
 
   const copyEndpoint = async () => {
     try {
-      await navigator.clipboard.writeText(fullUrl)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(fullUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy: ", err)
+      console.error('Failed to copy: ', err);
     }
-  }
+  };
 
   const getMethodColor = (method: string) => {
     switch (method.toUpperCase()) {
-      case "GET":
-        return "bg-green-100 text-green-800 border-green-200"
-      case "POST":
-        return "bg-blue-100 text-blue-800 border-blue-200"
-      case "PUT":
-        return "bg-orange-100 text-orange-800 border-orange-200"
-      case "DELETE":
-        return "bg-red-100 text-red-800 border-red-200"
+      case 'GET':
+        return 'bg-green-100 text-green-800 border-green-200';
+      case 'POST':
+        return 'bg-blue-100 text-blue-800 border-blue-200';
+      case 'PUT':
+        return 'bg-orange-100 text-orange-800 border-orange-200';
+      case 'DELETE':
+        return 'bg-red-100 text-red-800 border-red-200';
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200"
+        return 'bg-gray-100 text-gray-800 border-gray-200';
     }
-  }
+  };
 
   return (
     <Button
@@ -491,7 +529,7 @@ function CopyableEndpoint({
         </>
       )}
     </Button>
-  )
+  );
 }
 
 // Component for copyable code blocks
@@ -504,7 +542,7 @@ function CopyableCodeBlock({ code }: { code: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy: ", err);
+      console.error('Failed to copy: ', err);
     }
   };
 
@@ -534,4 +572,3 @@ function CopyableCodeBlock({ code }: { code: string }) {
     </div>
   );
 }
-

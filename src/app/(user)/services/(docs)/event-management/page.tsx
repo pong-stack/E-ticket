@@ -1,20 +1,22 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { Copy, Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from 'react';
+import { Copy, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function EventManagementPage() {
-  const baseUrl = "https://etickets.ticket.publicvm.com/api/events"
+  const baseUrl = 'https://etickets.ticket.publicvm.com/api/events';
 
   return (
     <div className="w-full">
-      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-teal-900 mb-6">Event Management API</h1>
+      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-teal-900 mb-6">
+        Event Management API
+      </h1>
 
       <div className="prose prose-sm sm:prose max-w-none text-gray-700">
         <p className="mb-6 text-sm sm:text-base leading-relaxed">
-          The Event Management API allows you to create and manage events in your ticketing system, including event
-          details, scheduling, venue information, and categorization.
+          The Event Management API allows you to create and manage events in your ticketing system,
+          including event details, scheduling, venue information, and categorization.
         </p>
 
         <CopyableBaseUrl url={baseUrl} />
@@ -30,7 +32,9 @@ export default function EventManagementPage() {
                 <CopyableEndpoint method="POST" endpoint="" baseUrl={baseUrl} />
               </div>
             </div>
-            <p className="text-gray-600 mb-2 text-sm sm:text-base">Creates a new event in the ticketing system.</p>
+            <p className="text-gray-600 mb-2 text-sm sm:text-base">
+              Creates a new event in the ticketing system.
+            </p>
             <p className="font-mono text-xs sm:text-sm mb-4 text-gray-500 break-all bg-gray-100 p-2 rounded">
               POST {baseUrl}
             </p>
@@ -52,7 +56,9 @@ export default function EventManagementPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Success Response (201 Created)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Success Response (201 Created)
+              </h4>
               <CopyableCodeBlock
                 code={`{
     "event_name": "CONCERT tena",
@@ -73,7 +79,9 @@ export default function EventManagementPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Error Response (400 Bad Request)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Error Response (400 Bad Request)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": false,
@@ -104,7 +112,9 @@ export default function EventManagementPage() {
             </p>
 
             <div className="mt-4">
-              <h4 className="font-medium text-teal-900 mb-3 text-sm sm:text-base">Query Parameters</h4>
+              <h4 className="font-medium text-teal-900 mb-3 text-sm sm:text-base">
+                Query Parameters
+              </h4>
               <div className="overflow-hidden rounded-lg border">
                 <div className="overflow-x-auto">
                   <table className="min-w-full bg-white">
@@ -116,7 +126,9 @@ export default function EventManagementPage() {
                         <th className="py-3 px-3 sm:px-4 text-left font-medium text-xs sm:text-sm whitespace-nowrap">
                           Type
                         </th>
-                        <th className="py-3 px-3 sm:px-4 text-left font-medium text-xs sm:text-sm">Description</th>
+                        <th className="py-3 px-3 sm:px-4 text-left font-medium text-xs sm:text-sm">
+                          Description
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -124,38 +136,64 @@ export default function EventManagementPage() {
                         <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">
                           category_id
                         </td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">integer</td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">Filter by event category ID</td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">
+                          integer
+                        </td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">
+                          Filter by event category ID
+                        </td>
                       </tr>
                       <tr className="border-t bg-gray-50">
-                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">event_date</td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">string (YYYY-MM-DD)</td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">Filter events by specific date</td>
+                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">
+                          event_date
+                        </td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">
+                          string (YYYY-MM-DD)
+                        </td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">
+                          Filter events by specific date
+                        </td>
                       </tr>
                       <tr className="border-t">
-                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">location</td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">string</td>
+                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">
+                          location
+                        </td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">
+                          string
+                        </td>
                         <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">
                           Filter by event location (partial match)
                         </td>
                       </tr>
                       <tr className="border-t bg-gray-50">
-                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">status</td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">string</td>
+                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">
+                          status
+                        </td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">
+                          string
+                        </td>
                         <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">
                           Filter by status (active, inactive, cancelled)
                         </td>
                       </tr>
                       <tr className="border-t">
-                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">limit</td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">integer</td>
+                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">
+                          limit
+                        </td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">
+                          integer
+                        </td>
                         <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">
                           Number of events to return (default: 20, max: 100)
                         </td>
                       </tr>
                       <tr className="border-t bg-gray-50">
-                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">offset</td>
-                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">integer</td>
+                        <td className="py-2 px-3 sm:px-4 font-mono text-xs sm:text-sm whitespace-nowrap">
+                          offset
+                        </td>
+                        <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm whitespace-nowrap">
+                          integer
+                        </td>
                         <td className="py-2 px-3 sm:px-4 text-xs sm:text-sm">
                           Number of events to skip (for pagination)
                         </td>
@@ -167,7 +205,9 @@ export default function EventManagementPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Success Response (200 OK)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Success Response (200 OK)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": true,
@@ -215,13 +255,17 @@ export default function EventManagementPage() {
                 <CopyableEndpoint method="GET" endpoint="/{id}" baseUrl={baseUrl} />
               </div>
             </div>
-            <p className="text-gray-600 mb-2 text-sm sm:text-base">Retrieves a specific event by its ID.</p>
+            <p className="text-gray-600 mb-2 text-sm sm:text-base">
+              Retrieves a specific event by its ID.
+            </p>
             <p className="font-mono text-xs sm:text-sm mb-4 text-gray-500 break-all bg-gray-100 p-2 rounded">
-              GET {baseUrl}/{"{{eventId}}"}
+              GET {baseUrl}/{'{{eventId}}'}
             </p>
 
             <div className="mt-4">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Success Response (200 OK)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Success Response (200 OK)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": true,
@@ -245,7 +289,9 @@ export default function EventManagementPage() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">Error Response (404 Not Found)</h4>
+              <h4 className="font-medium text-teal-900 mb-2 text-sm sm:text-base">
+                Error Response (404 Not Found)
+              </h4>
               <CopyableCodeBlock
                 code={`{
   "success": false,
@@ -258,7 +304,9 @@ export default function EventManagementPage() {
 
           {/* Field Validation */}
           <div className="border-l-4 border-orange-500 pl-3 sm:pl-4">
-            <h3 className="text-lg sm:text-xl font-semibold text-orange-900 mb-4">Field Validation</h3>
+            <h3 className="text-lg sm:text-xl font-semibold text-orange-900 mb-4">
+              Field Validation
+            </h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-3">
                 <div>
@@ -269,10 +317,14 @@ export default function EventManagementPage() {
                 </div>
                 <div>
                   <h4 className="font-medium text-orange-900 text-sm sm:text-base">image</h4>
-                  <p className="text-xs sm:text-sm text-gray-600">Optional, must be a valid URL if provided</p>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Optional, must be a valid URL if provided
+                  </p>
                 </div>
                 <div>
-                  <h4 className="font-medium text-orange-900 text-sm sm:text-base">event_description</h4>
+                  <h4 className="font-medium text-orange-900 text-sm sm:text-base">
+                    event_description
+                  </h4>
                   <p className="text-xs sm:text-sm text-gray-600">
                     Required, minimum 10 characters, maximum 2000 characters
                   </p>
@@ -287,7 +339,9 @@ export default function EventManagementPage() {
               <div className="space-y-3">
                 <div>
                   <h4 className="font-medium text-orange-900 text-sm sm:text-base">start_time</h4>
-                  <p className="text-xs sm:text-sm text-gray-600">Required, must be in HH:MM:SS format (24-hour)</p>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Required, must be in HH:MM:SS format (24-hour)
+                  </p>
                 </div>
                 <div>
                   <h4 className="font-medium text-orange-900 text-sm sm:text-base">end_time</h4>
@@ -296,14 +350,18 @@ export default function EventManagementPage() {
                   </p>
                 </div>
                 <div>
-                  <h4 className="font-medium text-orange-900 text-sm sm:text-base">event_location</h4>
+                  <h4 className="font-medium text-orange-900 text-sm sm:text-base">
+                    event_location
+                  </h4>
                   <p className="text-xs sm:text-sm text-gray-600">
                     Required, minimum 5 characters, maximum 500 characters
                   </p>
                 </div>
                 <div>
                   <h4 className="font-medium text-orange-900 text-sm sm:text-base">category_id</h4>
-                  <p className="text-xs sm:text-sm text-gray-600">Required, must be a valid existing category ID</p>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Required, must be a valid existing category ID
+                  </p>
                 </div>
               </div>
             </div>
@@ -311,14 +369,18 @@ export default function EventManagementPage() {
 
           {/* Event Categories */}
           <div className="border-l-4 border-purple-500 pl-3 sm:pl-4">
-            <h3 className="text-lg sm:text-xl font-semibold text-purple-900 mb-2">Event Categories</h3>
+            <h3 className="text-lg sm:text-xl font-semibold text-purple-900 mb-2">
+              Event Categories
+            </h3>
             <p className="text-gray-600 mb-4 text-sm sm:text-base">
               Common category IDs you can use when creating events:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="bg-gray-50 p-3 rounded-lg">
                 <p className="font-medium text-sm sm:text-base">1 - Music</p>
-                <p className="text-xs sm:text-sm text-gray-600">Concerts, festivals, performances</p>
+                <p className="text-xs sm:text-sm text-gray-600">
+                  Concerts, festivals, performances
+                </p>
               </div>
               <div className="bg-gray-50 p-3 rounded-lg">
                 <p className="font-medium text-sm sm:text-base">2 - Technology</p>
@@ -330,7 +392,9 @@ export default function EventManagementPage() {
               </div>
               <div className="bg-gray-50 p-3 rounded-lg">
                 <p className="font-medium text-sm sm:text-base">4 - Arts & Culture</p>
-                <p className="text-xs sm:text-sm text-gray-600">Exhibitions, theater, cultural events</p>
+                <p className="text-xs sm:text-sm text-gray-600">
+                  Exhibitions, theater, cultural events
+                </p>
               </div>
               <div className="bg-gray-50 p-3 rounded-lg">
                 <p className="font-medium text-sm sm:text-base">5 - Business</p>
@@ -345,29 +409,31 @@ export default function EventManagementPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 // Component for copyable base URL
 function CopyableBaseUrl({ url }: { url: string }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy: ", err)
+      console.error('Failed to copy: ', err);
     }
-  }
+  };
 
   return (
     <div className="bg-white p-4 sm:p-6 rounded-lg border mb-8 shadow-sm">
       <div className="flex flex-col gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="text-base sm:text-lg font-semibold text-teal-900 mb-2">Base URL</h3>
-          <p className="text-gray-600 font-mono text-sm sm:text-base break-all bg-gray-50 p-2 rounded">{url}</p>
+          <p className="text-gray-600 font-mono text-sm sm:text-base break-all bg-gray-50 p-2 rounded">
+            {url}
+          </p>
         </div>
         <Button
           onClick={copyToClipboard}
@@ -389,7 +455,7 @@ function CopyableBaseUrl({ url }: { url: string }) {
         </Button>
       </div>
     </div>
-  )
+  );
 }
 
 // Component for copyable endpoints
@@ -398,37 +464,37 @@ function CopyableEndpoint({
   endpoint,
   baseUrl,
 }: {
-  method: string
-  endpoint: string
-  baseUrl: string
+  method: string;
+  endpoint: string;
+  baseUrl: string;
 }) {
-  const [copied, setCopied] = useState(false)
-  const fullUrl = `${baseUrl}${endpoint}`
+  const [copied, setCopied] = useState(false);
+  const fullUrl = `${baseUrl}${endpoint}`;
 
   const copyEndpoint = async () => {
     try {
-      await navigator.clipboard.writeText(fullUrl)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(fullUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy: ", err)
+      console.error('Failed to copy: ', err);
     }
-  }
+  };
 
   const getMethodColor = (method: string) => {
     switch (method.toUpperCase()) {
-      case "GET":
-        return "bg-green-100 text-green-800 border-green-200"
-      case "POST":
-        return "bg-blue-100 text-blue-800 border-blue-200"
-      case "PUT":
-        return "bg-orange-100 text-orange-800 border-orange-200"
-      case "DELETE":
-        return "bg-red-100 text-red-800 border-red-200"
+      case 'GET':
+        return 'bg-green-100 text-green-800 border-green-200';
+      case 'POST':
+        return 'bg-blue-100 text-blue-800 border-blue-200';
+      case 'PUT':
+        return 'bg-orange-100 text-orange-800 border-orange-200';
+      case 'DELETE':
+        return 'bg-red-100 text-red-800 border-red-200';
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200"
+        return 'bg-gray-100 text-gray-800 border-gray-200';
     }
-  }
+  };
 
   return (
     <Button
@@ -452,22 +518,22 @@ function CopyableEndpoint({
         </>
       )}
     </Button>
-  )
+  );
 }
 
 // Component for copyable code blocks
 function CopyableCodeBlock({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   const copyCode = async () => {
     try {
-      await navigator.clipboard.writeText(code)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy: ", err)
+      console.error('Failed to copy: ', err);
     }
-  }
+  };
 
   return (
     <div className="relative">
@@ -493,6 +559,5 @@ function CopyableCodeBlock({ code }: { code: string }) {
         <pre className="pr-12 sm:pr-16 whitespace-pre-wrap break-words">{code}</pre>
       </div>
     </div>
-  )
+  );
 }
-

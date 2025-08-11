@@ -1,0 +1,17 @@
+.next
+build
+dist
+node_modules
+coverage
+public
+drizzle
+
+*.json
+*.jsonc
+*.js
+package-lock.json
+*.md
+next.config.mjs
+tailwind.config.ts
+cloudflare-env.d.ts
+src/components/generated

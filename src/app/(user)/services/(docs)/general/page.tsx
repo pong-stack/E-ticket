@@ -1,31 +1,31 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { Copy, Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from 'react';
+import { Copy, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function OverviewPage() {
-  const [copied, setCopied] = useState(false)
-  const apiUrl = "https://etickets.ticket.publicvm.com"
+  const [copied, setCopied] = useState(false);
+  const apiUrl = 'https://etickets.ticket.publicvm.com';
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(apiUrl)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000) // Reset after 2 seconds
+      await navigator.clipboard.writeText(apiUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000); // Reset after 2 seconds
     } catch (err) {
-      console.error("Failed to copy: ", err)
+      console.error('Failed to copy: ', err);
       // Fallback for older browsers
-      const textArea = document.createElement("textarea")
-      textArea.value = apiUrl
-      document.body.appendChild(textArea)
-      textArea.select()
-      document.execCommand("copy")
-      document.body.removeChild(textArea)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      const textArea = document.createElement('textarea');
+      textArea.value = apiUrl;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     }
-  }
+  };
 
   return (
     <div>
@@ -33,17 +33,19 @@ export default function OverviewPage() {
 
       <div className="prose max-w-none text-gray-700">
         <p className="mb-6">
-          Our APIs are provided as REST and have predictable, resource-oriented URLs. They use HTTP response codes to
-          indicate API errors. In order to call our APIs, you need to pass authentication in the form of an API key in
-          the authorization header.
+          Our APIs are provided as REST and have predictable, resource-oriented URLs. They use HTTP
+          response codes to indicate API errors. In order to call our APIs, you need to pass
+          authentication in the form of an API key in the authorization header.
         </p>
 
         <p className="mb-6">
-          The API allows you to interact securely from a client-side application. We return JSON for all API responses,
-          including specific error messages.
+          The API allows you to interact securely from a client-side application. We return JSON for
+          all API responses, including specific error messages.
         </p>
 
-        <h2 className="text-xl font-semibold text-teal-900 mt-8 mb-4">Our API provides comprehensive endpoints for:</h2>
+        <h2 className="text-xl font-semibold text-teal-900 mt-8 mb-4">
+          Our API provides comprehensive endpoints for:
+        </h2>
 
         <ul className="space-y-2 mb-6">
           <li className="flex items-center gap-2">
@@ -75,9 +77,10 @@ export default function OverviewPage() {
 
         <div className="bg-white p-6 rounded-lg border mb-8 shadow-lg">
           <p className="text-gray-600">
-            Every time you use our APIs, you will have to pass authentication. You can authenticate your account by
-            including your API key in the authorization header. Your API keys manage many privileges, so be sure to keep
-            them secure! Do not share your API keys in publicly accessible areas such as GitHub, client-side code, etc.
+            Every time you use our APIs, you will have to pass authentication. You can authenticate
+            your account by including your API key in the authorization header. Your API keys manage
+            many privileges, so be sure to keep them secure! Do not share your API keys in publicly
+            accessible areas such as GitHub, client-side code, etc.
           </p>
         </div>
 
@@ -112,5 +115,5 @@ export default function OverviewPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

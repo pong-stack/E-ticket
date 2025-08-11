@@ -1,5 +1,5 @@
-import type { ReactNode } from "react"
-import ApiSidebar from "@/components/api-sidebar"
+import type { ReactNode } from 'react';
+import ApiSidebar from '@/components/api-sidebar';
 
 export default function DocsLayout({ children }: { children: ReactNode }) {
   return (
@@ -18,5 +18,5 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
         </main>
       </div>
     </div>
-  )
+  );
 }
