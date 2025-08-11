@@ -160,6 +160,7 @@ export default function RegisterPage() {
             </p>
           </CardFooter>
         </form>
+        
       </Card>
     </div>
   );
